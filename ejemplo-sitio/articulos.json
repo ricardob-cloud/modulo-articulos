@@ -1,0 +1,27 @@
+{
+ "ruta_base": "/articulos/",
+ "autor": "Ricardo Bolaños",
+ "menu": {"reemplaza": "/guias/", "texto": "Artículos"},
+ "indice": {
+  "nombre": "Artículos",
+  "titulo": "Artículos sobre empresas familiares | ABCon",
+  "descripcion": "Casos y guías de ABCon sobre sucesión, protocolo familiar, consejo de familia y patrimonio en empresas familiares de México.",
+  "h1": "¿Qué les pasa a las empresas familiares que no planean la sucesión?",
+  "respuesta": "Casos ilustrativos y guías prácticas sobre las decisiones que más cuestan en una empresa familiar: quién manda, quién es dueño, cómo se reparte y qué reglas sigue la familia. Escritos por Ricardo Bolaños, consejero de empresas."
+ },
+ "categorias": {
+  "Sucesión": {"pagina": "/plan-de-sucesion/", "cta": "¿Tu familia ya decidió quién va a dirigir y cómo se pasa la propiedad?"},
+  "Protocolo familiar": {"pagina": "/servicios/protocolo-familiar/", "cta": "¿Tu familia ya tiene sus reglas por escrito?"},
+  "Consejo de familia": {"pagina": "/servicios/consejo-de-familia/", "cta": "¿Tu familia tiene un espacio formal para decidir sobre la empresa?"},
+  "Patrimonio": {"pagina": "/servicios/blindaje-patrimonial/", "cta": "¿Está ordenada la propiedad de la empresa y el patrimonio de la familia?"},
+  "Conflictos": {"pagina": "/servicios/conflictos-familiares/", "cta": "¿Los socios de la familia ya no se ponen de acuerdo?"},
+  "Institucionalización": {"pagina": "/servicios/dejar-de-ser-cuello-de-botella/", "cta": "¿Tu empresa todavía depende de una sola persona?"}
+ },
+ "llamada_accion": {"titulo": "¿Por dónde empiezo?", "texto": "Haz el diagnóstico de continuidad: 8 preguntas, gratis, de 5 a 8 minutos.", "boton": "Haz tu diagnóstico de continuidad", "ruta": "/diagnostico/"},
+ "aviso_caso": "Este es un caso ilustrativo. Los personajes, la empresa y los hechos son ficticios, construidos a partir de situaciones similares en otras familias e industrias.",
+ "titulo_extra": "Guías",
+ "enlaces_extra": [
+  {"texto": "¿Es lo mismo un testamento que un plan de sucesión?", "ruta": "/guias/testamento-o-plan-de-sucesion/"},
+  {"texto": "¿Qué hago si ninguno de mis hijos quiere dirigir la empresa?", "ruta": "/guias/mis-hijos-no-quieren-la-empresa/"}
+ ]
+}

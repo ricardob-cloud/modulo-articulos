@@ -1,0 +1,62 @@
+name: Publicar sitio
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Descargar el módulo de artículos
+        uses: actions/checkout@v4
+        with:
+          repository: ricardob-cloud/modulo-articulos
+          ref: v1.0
+          path: modulo
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install python-docx
+
+      - name: Leer y revisar artículos
+        run: python modulo/articulos.py preparar fuente/sitio.json articulos.json articulos fuente/sitio_completo.json
+
+      - name: Armar el sitio
+        run: python fuente/build.py fuente/sitio_completo.json fuente/estilo.css paquete
+
+      - name: Feed y versiones para LinkedIn
+        run: python modulo/articulos.py despues fuente/sitio_completo.json articulos.json paquete para-linkedin
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sitio-${{ github.run_number }}
+          path: paquete/
+          retention-days: 30
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: para-linkedin-${{ github.run_number }}
+          path: para-linkedin/
+          retention-days: 30
+
+      - name: Subir al servidor por FTP seguro
+        if: ${{ env.FTP_SERVIDOR != '' }}
+        env:
+          FTP_SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CONTRASENA }}
+          protocol: ftps
+          local-dir: ./paquete/
+          server-dir: ./
